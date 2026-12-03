@@ -3,26 +3,19 @@ import Navbar from '@/components/Navbar'
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Briefcase, Globe2, Mail, MapPin, ArrowRight, Linkedin, Globe } from 'lucide-react'
+import { Briefcase, Globe2, MapPin, ArrowRight, Linkedin, Globe, Mail, FlaskConical, Users, Cpu } from 'lucide-react'
 
-const openings = [
-  {
-    title: 'Lead Software Engineer',
-    subtitle: 'Climate Solutions',
-    department: 'Engineering',
-    location: 'Helsinki / Nairobi',
-    type: 'Full-time',
-    remote: 'Remote-first',
-    href: '/careers/lead-software-engineer',
-    applyHref: 'mailto:info@soilwatch.eu?subject=Application%20-%20Lead%20Software%20Engineer',
-  },
-]
+const openings: {
+  title: string
+  subtitle: string
+  department: string
+  location: string
+  type: string
+  remote: string
+  href: string
+  applyHref: string
+}[] = []
 
-const applicationMaterials = [
-  'CV',
-  'Brief cover letter or a short paragraph introducing yourself',
-  'Links to relevant code, publications, or projects',
-]
 
 export default function CareersPage() {
   const ref = useRef<HTMLDivElement>(null)
@@ -59,12 +52,12 @@ export default function CareersPage() {
             <h1 className="reveal opacity-0 delay-100 mt-7 font-display text-5xl font-bold uppercase leading-[0.94] text-soil-900 md:text-6xl">
               Join SoilWatch
             </h1>
-            <div className="reveal opacity-0 delay-200 mt-5 flex flex-wrap gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-soil-500">
+            <div className="reveal opacity-0 delay-200 mt-5 flex flex-wrap gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-soil-800">
               <span className="rounded-full border border-soil-200 bg-white/80 px-4 py-2">Helsinki</span>
               <span className="rounded-full border border-soil-200 bg-white/80 px-4 py-2">Nairobi</span>
               <span className="rounded-full border border-soil-200 bg-white/80 px-4 py-2">Climate Tech</span>
             </div>
-            <p className="reveal opacity-0 delay-300 mt-7 text-lg leading-8 text-soil-600">
+            <p className="reveal opacity-0 delay-300 mt-7 text-lg leading-8 text-soil-800">
               We combine science, Earth observation, and digital infrastructure to build MRV systems that make climate solutions credible, investable, and scalable across Africa, Latin America, and Asia.
             </p>
           </div>
@@ -76,14 +69,14 @@ export default function CareersPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="reveal opacity-0 flex items-end justify-between mb-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-earth-700 mb-1">Open Positions</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-soil-900 mb-1">Open Positions</p>
               <h2 className="font-display text-3xl font-bold uppercase text-soil-900">Current Openings</h2>
             </div>
-            <span className="text-sm text-soil-400">{openings.length} role{openings.length !== 1 ? 's' : ''} open</span>
+            <span className="text-sm text-soil-900 font-medium">{openings.length} role{openings.length !== 1 ? 's' : ''} open</span>
           </div>
 
           {/* Table header */}
-          <div className="reveal opacity-0 hidden md:grid grid-cols-[1fr_auto_auto_auto_auto] gap-6 px-5 pb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-soil-400 border-b border-soil-100">
+          <div className="reveal opacity-0 hidden md:grid grid-cols-[1fr_auto_auto_auto_auto] gap-6 px-5 pb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-soil-900 border-b border-soil-100">
             <span>Role</span>
             <span>Department</span>
             <span>Location</span>
@@ -125,29 +118,31 @@ export default function CareersPage() {
 
           {/* Empty state shown when no openings */}
           {openings.length === 0 && (
-            <div className="py-16 text-center text-soil-400 text-sm">
-              No open roles right now. Check back soon or send a speculative application to{' '}
-              <a href="mailto:info@soilwatch.eu" className="underline text-soil-600">info@soilwatch.eu</a>.
+            <div className="py-16 text-center text-soil-900 text-sm font-medium">
+              There are no current openings. Check back soon.
             </div>
           )}
         </div>
       </section>
 
-      {/* Why SoilWatch + How to Apply */}
-      <section className="bg-soil-50 py-20 border-y border-soil-100">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
-            <div className="reveal opacity-0 soft-panel rounded-[2rem] p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-soil-200 bg-soil-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-soil-600">
+      {/* Why SoilWatch */}
+      <section className="section-shell overflow-hidden bg-soil-900 py-24">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(249,195,73,0.12),transparent_50%),radial-gradient(circle_at_top_left,rgba(255,255,255,0.03),transparent_40%)]" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6">
+          <div className="grid gap-16 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+
+            {/* Left — headline + body */}
+            <div className="reveal opacity-0">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-earth-300">
                 <Globe2 size={12} />
                 Why SoilWatch
               </div>
-              <h2 className="mt-6 font-display text-4xl font-bold uppercase text-soil-900">
+              <h2 className="mt-6 font-display text-4xl font-bold uppercase leading-[0.94] text-white md:text-5xl">
                 Work At The Intersection Of Science, Operations, And Technology
               </h2>
-              <div className="mt-6 space-y-5 text-lg leading-8 text-soil-600">
+              <div className="mt-8 space-y-5 text-lg leading-8 text-white/60">
                 <p>
-                  We&apos;re a mission-driven team. Joining SoilWatch means working at the intersection of climate science, field operations, and technology, where your work has direct, measurable impact on environment and communities.
+                  We&apos;re a mission-driven team. Joining SoilWatch means your work has direct, measurable impact on environments and communities across Africa, Latin America, and Asia.
                 </p>
                 <p>
                   The problems are practical and high-stakes: turning restoration outcomes into credible evidence, building dependable data infrastructure, and helping projects become financeable without losing scientific rigor.
@@ -155,25 +150,40 @@ export default function CareersPage() {
               </div>
             </div>
 
-            <div className="reveal opacity-0 delay-100 rounded-[2rem] border border-soil-200 bg-white p-8">
-              <div className="flex items-center gap-2 text-earth-700">
-                <Mail size={16} />
-                <span className="text-xs font-bold uppercase tracking-[0.18em]">How To Apply</span>
-              </div>
-              <p className="mt-6 text-lg leading-8 text-soil-600">
-                Send your application materials to <a className="font-bold text-soil-900 underline decoration-earth-300 underline-offset-4" href="mailto:info@soilwatch.eu">info@soilwatch.eu</a>.
-              </p>
-              <div className="mt-6 space-y-3">
-                {applicationMaterials.map((item) => (
-                  <div key={item} className="rounded-2xl bg-soil-50 px-4 py-3 text-sm font-medium text-soil-700">
-                    {item}
+            {/* Right — three feature tiles */}
+            <div className="reveal opacity-0 delay-100 flex flex-col gap-4">
+              {[
+                {
+                  icon: FlaskConical,
+                  label: 'Climate Science',
+                  description: 'Translating ecological data and satellite signals into standards-compliant carbon evidence trusted by registries and buyers.',
+                },
+                {
+                  icon: Users,
+                  label: 'Field Operations',
+                  description: 'Coordinating project developers, field teams, and community stakeholders across diverse landscapes and methodologies.',
+                },
+                {
+                  icon: Cpu,
+                  label: 'Digital Infrastructure',
+                  description: 'Building audit-ready MRV systems — from data capture and QA/QC to chain-of-custody traceability and buyer reporting.',
+                },
+              ].map(({ icon: Icon, label, description }) => (
+                <div
+                  key={label}
+                  className="group flex items-start gap-5 rounded-[1.6rem] border border-white/[0.08] bg-white/[0.04] px-6 py-5 transition-colors hover:bg-white/[0.07]"
+                >
+                  <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-earth-300/30 bg-earth-300/10">
+                    <Icon size={15} className="text-earth-300" />
                   </div>
-                ))}
-              </div>
-              <div className="mt-6 rounded-2xl border border-earth-200 bg-earth-50 px-4 py-4 text-sm leading-6 text-soil-700">
-                Start with a strong signal. Show us how you think, what you&apos;ve built, and where you&apos;ve handled technical or scientific complexity well.
-              </div>
+                  <div>
+                    <p className="font-display text-sm font-bold uppercase tracking-[0.1em] text-white">{label}</p>
+                    <p className="mt-1.5 text-sm leading-6 text-white/55">{description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
+
           </div>
         </div>
       </section>
@@ -192,7 +202,7 @@ export default function CareersPage() {
                 Start Your Ecosystem Restoration Journey With SoilWatch
               </h2>
             </div>
-            <div className="space-y-5 text-lg leading-8 text-white/72">
+            <div className="space-y-5 text-lg leading-8 text-white/70">
               <p>
                 The world needs more innovators and leaders committed to harnessing the power of nature in the fight against climate change. At SoilWatch, you won&apos;t navigate that journey alone.
               </p>
@@ -202,13 +212,6 @@ export default function CareersPage() {
             </div>
           </div>
           <div className="reveal opacity-0 delay-100 mt-10 flex flex-wrap gap-4">
-            <a
-              href="mailto:info@soilwatch.eu"
-              className="btn-shimmer inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-soil-900"
-            >
-              Send a Speculative Application
-              <ArrowRight size={16} />
-            </a>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/[0.09]"
